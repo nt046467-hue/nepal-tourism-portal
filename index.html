@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nepal Tourism Portal — Discover the Roof of the World</title>
+  <meta name="description" content="Plan your perfect Nepal adventure. Book treks, tours, and local guides across Nepal's most iconic destinations.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏔️</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --mountain: #1a1f2e;
+      --deep: #0d1117;
+      --surface: #212736;
+      --surface2: #2a3142;
+      --gold: #c9a84c;
+      --gold-light: #e4c97a;
+      --gold-pale: rgba(201,168,76,0.12);
+      --red: #c0392b;
+      --sky: #4a9fd4;
+      --snow: #f0ede8;
+      --mist: rgba(240,237,232,0.55);
+      --border: rgba(201,168,76,0.18);
+      --font-serif: 'Playfair Display', serif;
+      --font-sans: 'DM Sans', sans-serif;
+      --font-ui: 'Space Grotesk', sans-serif;
+      --radius: 12px;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--deep);
+      color: var(--snow);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--deep); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 1.2rem 3rem;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(13,17,23,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: padding 0.3s;
+    }
+    nav.scrolled { padding: 0.8rem 3rem; }
+    .nav-logo {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--snow);
+      text-decoration: none;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+    .nav-links a {
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--mist);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--snow); }
+    .nav-cta {
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--mountain);
+      background: var(--gold);
+      padding: 0.55rem 1.5rem;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .nav-hamburger span { width: 22px; height: 2px; background: var(--snow); border-radius: 2px; transition: 0.3s; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      padding: 0 2rem;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: 
+        radial-gradient(ellipse at 20% 50%, rgba(74,159,212,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.06) 0%, transparent 50%),
+        linear-gradient(180deg, #0d1117 0%, #1a1f2e 50%, #0d1117 100%);
+    }
+    /* Mountain silhouette SVG */
+    .hero-mountain {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 55%;
+      opacity: 0.18;
+    }
+    .hero-mountain svg { width: 100%; height: 100%; }
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center;
+      max-width: 900px;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.2s forwards;
+    }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(3.2rem, 7vw, 7.5rem);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 1s 0.4s forwards;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-title .block { display: block; }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--mist);
+      font-weight: 300;
+      max-width: 550px;
+      margin: 0 auto 2.5rem;
+      opacity: 0;
+      animation: fadeUp 1s 0.6s forwards;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 1s 0.75s forwards;
+    }
+    .btn-gold {
+      font-family: var(--font-ui);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--mountain);
+      background: var(--gold);
+      padding: 0.9rem 2.2rem;
+      border-radius: 4px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .btn-gold:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(201,168,76,0.3);
+    }
+    .btn-outline {
+      font-family: var(--font-ui);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--snow);
+      background: transparent;
+      padding: 0.9rem 2.2rem;
+      border-radius: 4px;
+      text-decoration: none;
+      border: 1px solid rgba(240,237,232,0.25);
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 1s 1.2s forwards;
+    }
+    .hero-scroll span {
+      font-family: var(--font-ui);
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--mist);
+    }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── SEARCH BAR ─── */
+    .search-section {
+      background: var(--surface);
+      padding: 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .search-inner { max-width: 1100px; margin: 0 auto; }
+    .search-title {
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .search-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 0;
+      background: var(--mountain);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .search-field {
+      padding: 1rem 1.5rem;
+      border-right: 1px solid var(--border);
+    }
+    .search-field:last-child { border-right: none; }
+    .search-field label {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+    .search-field input, .search-field select {
+      background: none;
+      border: none;
+      outline: none;
+      color: var(--snow);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      width: 100%;
+      cursor: pointer;
+    }
+    .search-field select option { background: var(--mountain); }
+    .search-btn {
+      padding: 1rem 2rem;
+      background: var(--gold);
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--mountain);
+      letter-spacing: 0.08em;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .search-btn:hover { background: var(--gold-light); }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 7rem 3rem; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-eyebrow {
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .section-eyebrow::before {
+      content: '';
+      width: 28px; height: 1px;
+      background: var(--gold);
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 1rem;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+    .section-sub {
+      font-size: 1rem;
+      color: var(--mist);
+      font-weight: 300;
+      max-width: 540px;
+    }
+
+    /* ─── DESTINATIONS ─── */
+    .destinations { background: var(--mountain); }
+    .dest-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+    .dest-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .dest-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+      border-color: rgba(201,168,76,0.4);
+    }
+    .dest-thumb {
+      height: 200px;
+      position: relative;
+      overflow: hidden;
+    }
+    .dest-thumb-bg {
+      width: 100%; height: 100%;
+      transition: transform 0.5s;
+    }
+    .dest-card:hover .dest-thumb-bg { transform: scale(1.06); }
+    .dest-badge {
+      position: absolute; top: 1rem; left: 1rem;
+      font-family: var(--font-ui);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.7rem;
+      border-radius: 100px;
+      background: rgba(13,17,23,0.7);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(201,168,76,0.3);
+      color: var(--gold);
+    }
+    .dest-rating {
+      position: absolute; top: 1rem; right: 1rem;
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--mountain);
+      background: var(--gold);
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+    }
+    .dest-body { padding: 1.5rem; }
+    .dest-name {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .dest-meta {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.6rem;
+    }
+    .dest-desc {
+      font-size: 0.88rem;
+      color: var(--mist);
+      line-height: 1.6;
+      font-weight: 300;
+    }
+    .dest-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 1.2rem; padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .dest-price {
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .dest-price span {
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--mist);
+    }
+    .dest-days {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      color: var(--mist);
+      background: var(--surface2);
+      padding: 0.3rem 0.7rem;
+      border-radius: 4px;
+    }
+
+    /* Destination thumb gradients */
+    .d1 { background: linear-gradient(160deg, #0a3d6b, #1a6fa8, #4a9fd4); }
+    .d2 { background: linear-gradient(160deg, #2d1b0e, #7a4a1a, #c07840); }
+    .d3 { background: linear-gradient(160deg, #0d2b1a, #1a5c36, #2e9b5f); }
+    .d4 { background: linear-gradient(160deg, #2d0d0d, #7a1a1a, #c04040); }
+    .d5 { background: linear-gradient(160deg, #0d1a3d, #1a3a7a, #3060c0); }
+    .d6 { background: linear-gradient(160deg, #1a1a0d, #4a4a0a, #8a8a12); }
+
+    /* Mountain icons in dest thumbs */
+    .dest-icon {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem; opacity: 0.25;
+      pointer-events: none;
+    }
+
+    /* ─── STATS BAND ─── */
+    .stats-band {
+      background: var(--gold);
+      padding: 3rem;
+    }
+    .stats-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 2rem; text-align: center;
+    }
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--mountain);
+      line-height: 1;
+      display: block;
+    }
+    .stat-label {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(26,31,46,0.65);
+      margin-top: 0.5rem;
+      display: block;
+    }
+
+    /* ─── TREKS ─── */
+    .treks { background: var(--deep); }
+    .treks-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 3.5rem;
+    }
+    .treks-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .trek-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: flex; gap: 1.8rem; align-items: start;
+      cursor: pointer;
+      transition: transform 0.3s, border-color 0.3s, background 0.3s;
+      text-decoration: none; color: inherit;
+    }
+    .trek-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(201,168,76,0.4);
+      background: var(--surface2);
+    }
+    .trek-num {
+      font-family: var(--font-serif);
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--gold);
+      opacity: 0.3;
+      line-height: 1;
+      flex-shrink: 0;
+      width: 60px;
+    }
+    .trek-body { flex: 1; }
+    .trek-difficulty {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-family: var(--font-ui);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.7rem;
+    }
+    .diff-hard { color: var(--red); background: rgba(192,57,43,0.12); border: 1px solid rgba(192,57,43,0.25); }
+    .diff-moderate { color: var(--sky); background: rgba(74,159,212,0.12); border: 1px solid rgba(74,159,212,0.25); }
+    .diff-easy { color: #4caf50; background: rgba(76,175,80,0.12); border: 1px solid rgba(76,175,80,0.25); }
+    .trek-name {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .trek-desc {
+      font-size: 0.85rem;
+      color: var(--mist);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+      font-weight: 300;
+    }
+    .trek-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .trek-tag {
+      font-family: var(--font-ui);
+      font-size: 0.62rem;
+      color: var(--mist);
+      background: var(--mountain);
+      padding: 0.2rem 0.6rem;
+      border-radius: 3px;
+    }
+
+    /* ─── ITINERARY BUILDER ─── */
+    .builder { background: var(--surface); }
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-top: 3.5rem;
+      align-items: start;
+    }
+    .builder-form { }
+    .form-group { margin-bottom: 1.5rem; }
+    .form-label {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      background: var(--mountain);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 1.1rem;
+      color: var(--snow);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--gold);
+    }
+    .form-select option { background: var(--mountain); }
+    .form-textarea { min-height: 100px; resize: vertical; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-submit {
+      width: 100%;
+      padding: 1rem;
+      background: var(--gold);
+      border: none;
+      border-radius: 8px;
+      color: var(--mountain);
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .form-submit:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    .builder-preview {
+      background: var(--mountain);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+    .preview-title {
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    .itinerary-day {
+      display: flex; gap: 1.2rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+    .itinerary-day::before {
+      content: '';
+      position: absolute;
+      left: 18px; top: 36px;
+      width: 1px; height: calc(100% + 8px);
+      background: var(--border);
+    }
+    .itinerary-day:last-child::before { display: none; }
+    .day-num {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--gold-pale);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .day-content { flex: 1; padding-top: 0.5rem; }
+    .day-label {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+    .day-desc {
+      font-size: 0.8rem;
+      color: var(--mist);
+      line-height: 1.5;
+    }
+
+    /* ─── GUIDES ─── */
+    .guides { background: var(--mountain); }
+    .guides-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+    .guide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      text-align: center;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .guide-card:hover { transform: translateY(-5px); border-color: rgba(201,168,76,0.4); }
+    .guide-avatar {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 900;
+      border: 2px solid var(--border);
+    }
+    .guide-name {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .guide-specialty {
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.8rem;
+    }
+    .guide-stats {
+      display: flex; gap: 1rem; justify-content: center;
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      color: var(--mist);
+      margin-bottom: 1rem;
+    }
+    .guide-stars { color: var(--gold); font-size: 0.85rem; }
+    .guide-btn {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--gold);
+      background: var(--gold-pale);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.45rem 1.2rem;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .guide-btn:hover { background: rgba(201,168,76,0.2); border-color: var(--gold); }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials { background: var(--deep); }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+    .testi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      position: relative;
+    }
+    .testi-quote {
+      position: absolute; top: 1.2rem; right: 1.5rem;
+      font-family: var(--font-serif);
+      font-size: 4rem;
+      color: var(--gold);
+      opacity: 0.12;
+      line-height: 1;
+    }
+    .testi-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 0.1em; }
+    .testi-text {
+      font-size: 0.9rem;
+      color: var(--mist);
+      line-height: 1.75;
+      font-weight: 300;
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+    .testi-author { display: flex; align-items: center; gap: 0.8rem; }
+    .testi-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 0.9rem; font-weight: 800;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--gold), #8a6a20);
+      color: var(--mountain);
+    }
+    .testi-name { font-family: var(--font-ui); font-size: 0.88rem; font-weight: 600; }
+    .testi-loc { font-family: var(--font-ui); font-size: 0.72rem; color: var(--mist); }
+
+    /* ─── PRACTICAL INFO ─── */
+    .practical { background: var(--surface); }
+    .practical-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+    .prac-card {
+      background: var(--mountain);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+    .prac-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+    .prac-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+    .prac-list { list-style: none; }
+    .prac-list li {
+      font-size: 0.85rem;
+      color: var(--mist);
+      line-height: 1.6;
+      padding: 0.35rem 0;
+      border-bottom: 1px solid rgba(201,168,76,0.07);
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .prac-list li::before {
+      content: '▸';
+      color: var(--gold);
+      font-size: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    /* ─── NEWSLETTER ─── */
+    .newsletter {
+      background: linear-gradient(135deg, var(--mountain), #121829);
+      padding: 6rem 3rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .newsletter-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .newsletter-input-row {
+      display: flex; gap: 0;
+      margin-top: 2rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .newsletter-input {
+      flex: 1;
+      background: var(--deep);
+      border: none;
+      padding: 1rem 1.5rem;
+      color: var(--snow);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .newsletter-input::placeholder { color: rgba(240,237,232,0.3); }
+    .newsletter-btn {
+      padding: 1rem 2rem;
+      background: var(--gold);
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--mountain);
+      letter-spacing: 0.08em;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .newsletter-btn:hover { background: var(--gold-light); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--deep);
+      padding: 4rem 3rem 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    .footer-brand { }
+    .footer-logo {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--snow);
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .footer-logo span { color: var(--gold); }
+    .footer-tagline {
+      font-size: 0.85rem;
+      color: var(--mist);
+      line-height: 1.65;
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+      max-width: 280px;
+    }
+    .footer-socials { display: flex; gap: 0.8rem; }
+    .social-link {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--mist);
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .social-link:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-pale); }
+    .footer-col h4 {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 0.6rem; }
+    .footer-links a {
+      font-size: 0.85rem;
+      color: var(--mist);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--snow); }
+    .footer-bottom {
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      color: rgba(240,237,232,0.35);
+    }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── MODAL ─── */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: flex; align-items: center; justify-content: center;
+      padding: 2rem;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      max-width: 500px;
+      width: 100%;
+      transform: scale(0.95);
+      transition: transform 0.3s;
+    }
+    .modal-overlay.open .modal { transform: scale(1); }
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .modal-title { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 700; }
+    .modal-close {
+      width: 32px; height: 32px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--mist);
+      font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: color 0.2s;
+    }
+    .modal-close:hover { color: var(--snow); }
+    .success-msg {
+      text-align: center;
+      padding: 1rem;
+      display: none;
+    }
+    .success-msg .check { font-size: 2.5rem; margin-bottom: 0.8rem; }
+    .success-msg p { font-size: 0.9rem; color: var(--mist); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .dest-grid { grid-template-columns: repeat(2, 1fr); }
+      .guides-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      nav.scrolled { padding: 0.8rem 1.5rem; }
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      section { padding: 5rem 1.5rem; }
+      .hero { padding: 0 1.5rem; }
+      .search-section { padding: 2rem 1.5rem; }
+      .search-bar { grid-template-columns: 1fr; border-radius: 8px; }
+      .search-field { border-right: none; border-bottom: 1px solid var(--border); }
+      .dest-grid { grid-template-columns: 1fr; }
+      .treks-grid { grid-template-columns: 1fr; }
+      .builder-grid { grid-template-columns: 1fr; }
+      .guides-grid { grid-template-columns: repeat(2, 1fr); }
+      .testi-grid { grid-template-columns: 1fr; }
+      .practical-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .treks-header { flex-direction: column; align-items: start; gap: 1rem; }
+      .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+      .newsletter-input-row { flex-direction: column; }
+      .newsletter-btn { border-radius: 0; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .guides-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; align-items: center; }
+      .hero-actions a, .hero-actions button { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="mainNav">
+    <a href="#" class="nav-logo">🏔️ Nepal<span>Tourism</span></a>
+    <ul class="nav-links">
+      <li><a href="#destinations">Destinations</a></li>
+      <li><a href="#treks">Treks</a></li>
+      <li><a href="#guides">Guides</a></li>
+      <li><a href="#itinerary">Plan Trip</a></li>
+      <li><a href="#contact" class="nav-cta">Book Now</a></li>
+    </ul>
+    <div class="nav-hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-mountain">
+      <svg viewBox="0 0 1440 500" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 500 L180 220 L260 310 L380 120 L480 200 L580 60 L680 160 L760 20 L860 180 L960 80 L1060 200 L1160 100 L1260 250 L1360 140 L1440 300 L1440 500Z" fill="#c9a84c" opacity="0.4"/>
+        <path d="M0 500 L200 280 L320 360 L440 180 L520 260 L620 100 L720 200 L800 50 L900 220 L1000 120 L1100 240 L1200 140 L1300 280 L1440 200 L1440 500Z" fill="#e4c97a" opacity="0.25"/>
+        <path d="M0 500 L150 350 L300 420 L450 300 L600 380 L750 260 L850 340 L950 200 L1050 300 L1200 380 L1350 280 L1440 360 L1440 500Z" fill="#ffffff" opacity="0.15"/>
+      </svg>
+    </div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Discover the Himalayas</div>
+      <h1 class="hero-title">
+        <span class="block">Experience</span>
+        <em class="block">Nepal's</em>
+        <span class="block">Magic</span>
+      </h1>
+      <p class="hero-sub">From Everest base camp to ancient Kathmandu temples — plan your perfect Himalayan adventure with expert local guides.</p>
+      <div class="hero-actions">
+        <a href="#destinations" class="btn-gold">Explore Destinations ↓</a>
+        <a href="#itinerary" class="btn-outline">Build Itinerary →</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- SEARCH -->
+  <div class="search-section">
+    <div class="search-inner">
+      <div class="search-title">Find your perfect trip</div>
+      <div class="search-bar">
+        <div class="search-field">
+          <label>Destination</label>
+          <select>
+            <option value="">Any destination</option>
+            <option>Everest Region</option>
+            <option>Annapurna Circuit</option>
+            <option>Langtang Valley</option>
+            <option>Pokhara</option>
+            <option>Kathmandu Valley</option>
+            <option>Mustang</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label>Duration</label>
+          <select>
+            <option value="">Any duration</option>
+            <option>1–3 days</option>
+            <option>4–7 days</option>
+            <option>1–2 weeks</option>
+            <option>2–4 weeks</option>
+            <option>1+ month</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label>Difficulty</label>
+          <select>
+            <option value="">Any level</option>
+            <option>Easy (Beginner)</option>
+            <option>Moderate</option>
+            <option>Challenging</option>
+            <option>Extreme</option>
+          </select>
+        </div>
+        <button class="search-btn" onclick="handleSearch()">Search Trips</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESTINATIONS -->
+  <section id="destinations" class="destinations">
+    <div class="section-inner">
+      <div class="section-eyebrow reveal">Top Destinations</div>
+      <h2 class="section-title reveal">Nepal's most <em>iconic</em> places</h2>
+      <p class="section-sub reveal">Curated destinations across Nepal — from sky-high Himalayan passes to lush subtropical jungles.</p>
+
+      <div class="dest-grid">
+
+        <a href="#" class="dest-card reveal" onclick="openBooking('Everest Base Camp Trek','$1,200')">
+          <div class="dest-thumb">
+            <div class="dest-thumb-bg d1"></div>
+            <div class="dest-icon">🏔️</div>
+            <span class="dest-badge">Trekking</span>
+            <span class="dest-rating">★ 4.9</span>
+          </div>
+          <div class="dest-body">
+            <div class="dest-meta">Solukhumbu District · 5,364m</div>
+            <div class="dest-name">Everest Base Camp</div>
+            <p class="dest-desc">The world's most legendary trek. Stand in the shadow of Mt. Everest and feel the raw power of the Himalayas.</p>
+            <div class="dest-footer">
+              <div class="dest-price">from $1,200 <span>/ person</span></div>
+              <div class="dest-days">14 days</div>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="dest-card reveal" onclick="openBooking('Annapurna Circuit','$900')" style="transition-delay:0.1s">
+          <div class="dest-thumb">
+            <div class="dest-thumb-bg d2"></div>
+            <div class="dest-icon">🌄</div>
+            <span class="dest-badge">Circuit Trek</span>
+            <span class="dest-rating">★ 4.8</span>
+          </div>
+          <div class="dest-body">
+            <div class="dest-meta">Gandaki Province · 5,416m pass</div>
+            <div class="dest-name">Annapurna Circuit</div>
+            <p class="dest-desc">Nepal's premier classic circuit crossing Thorong La pass through diverse landscapes, cultures, and climates.</p>
+            <div class="dest-footer">
+              <div class="dest-price">from $900 <span>/ person</span></div>
+              <div class="dest-days">18 days</div>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="dest-card reveal" onclick="openBooking('Pokhara Lake City Tour','$350')" style="transition-delay:0.2s">
+          <div class="dest-thumb">
+            <div class="dest-thumb-bg d3"></div>
+            <div class="dest-icon">⛵</div>
+            <span class="dest-badge">City & Nature</span>
+            <span class="dest-rating">★ 4.7</span>
+          </div>
+          <div class="dest-body">
+            <div class="dest-meta">Gandaki Province · 827m alt.</div>
+            <div class="dest-name">Pokhara & Phewa Lake</div>
+            <p class="dest-desc">Nepal's adventure capital. Paragliding, boating, and stunning Annapurna views from the serene lakeside city.</p>
+            <div class="dest-footer">
+              <div class="dest-price">from $350 <span>/ person</span></div>
+              <div class="dest-days">5 days</div>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="dest-card reveal" onclick="openBooking('Kathmandu Cultural Tour','$280')" style="transition-delay:0.05s">
+          <div class="dest-thumb">
+            <div class="dest-thumb-bg d4"></div>
+            <div class="dest-icon">🛕</div>
+            <span class="dest-badge">Cultural</span>
+            <span class="dest-rating">★ 4.8</span>
+          </div>
+          <div class="dest-body">
+            <div class="dest-meta">Bagmati Province · UNESCO Site</div>
+            <div class="dest-name">Kathmandu Valley</div>
+            <p class="dest-desc">Seven UNESCO World Heritage Sites in one valley. Ancient temples, Durbar Squares, and vibrant Newari culture.</p>
+            <div class="dest-footer">
+              <div class="dest-price">from $280 <span>/ person</span></div>
+              <div class="dest-days">4 days</div>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="dest-card reveal" onclick="openBooking('Upper Mustang Permit Trek','$1,800')" style="transition-delay:0.15s">
+          <div class="dest-thumb">
+            <div class="dest-thumb-bg d5"></div>
+            <div class="dest-icon">🏜️</div>
+            <span class="dest-badge">Restricted Area</span>
+            <span class="dest-rating">★ 4.9</span>
+          </div>
+          <div class="dest-body">
+            <div class="dest-meta">Mustang District · Forbidden Kingdom</div>
+            <div class="dest-name">Upper Mustang</div>
+            <p class="dest-desc">The last forbidden kingdom of Nepal. Dramatic desert landscapes, ancient cave monasteries, and Tibetan culture.</p>
+            <div class="dest-footer">
+              <div class="dest-price">from $1,800 <span>/ person</span></div>
+              <div class="dest-days">12 days</div>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="dest-card reveal" onclick="openBooking('Chitwan Safari Package','$450')" style="transition-delay:0.25s">
+          <div class="dest-thumb">
+            <div class="dest-thumb-bg d6"></div>
+            <div class="dest-icon">🦏</div>
+            <span class="dest-badge">Wildlife Safari</span>
+            <span class="dest-rating">★ 4.6</span>
+          </div>
+          <div class="dest-body">
+            <div class="dest-meta">Chitwan District · Jungle Safari</div>
+            <div class="dest-name">Chitwan National Park</div>
+            <p class="dest-desc">UNESCO World Heritage jungle. Spot one-horned rhinos, Bengal tigers, and hundreds of bird species on guided safaris.</p>
+            <div class="dest-footer">
+              <div class="dest-price">from $450 <span>/ person</span></div>
+              <div class="dest-days">3 days</div>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-band">
+    <div class="stats-grid">
+      <div class="reveal">
+        <span class="stat-num">8,849m</span>
+        <span class="stat-label">Height of Everest</span>
+      </div>
+      <div class="reveal" style="transition-delay:0.1s">
+        <span class="stat-num">5,000+</span>
+        <span class="stat-label">Treks Completed</span>
+      </div>
+      <div class="reveal" style="transition-delay:0.2s">
+        <span class="stat-num">200+</span>
+        <span class="stat-label">Certified Guides</span>
+      </div>
+      <div class="reveal" style="transition-delay:0.3s">
+        <span class="stat-num">98%</span>
+        <span class="stat-label">Happy Trekkers</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TREKS -->
+  <section id="treks" class="treks">
+    <div class="section-inner">
+      <div class="treks-header">
+        <div>
+          <div class="section-eyebrow reveal">Popular Treks</div>
+          <h2 class="section-title reveal">Choose your <em>adventure</em></h2>
+        </div>
+        <a href="#itinerary" class="btn-outline reveal">Build custom itinerary →</a>
+      </div>
+
+      <div class="treks-grid">
+
+        <a href="#" class="trek-card reveal" onclick="openBooking('Everest Base Camp','$1,200')">
+          <div class="trek-num">01</div>
+          <div class="trek-body">
+            <span class="trek-difficulty diff-hard">⬆ Challenging</span>
+            <div class="trek-name">Everest Base Camp Trek</div>
+            <p class="trek-desc">The bucket-list trek of a lifetime. 14 days through Sherpa villages, glaciers, and the world's highest base camp at 5,364m.</p>
+            <div class="trek-tags">
+              <span class="trek-tag">14 days</span>
+              <span class="trek-tag">From $1,200</span>
+              <span class="trek-tag">Mar–May, Sep–Nov</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="trek-card reveal" onclick="openBooking('Annapurna Base Camp','$750')" style="transition-delay:0.1s">
+          <div class="trek-num">02</div>
+          <div class="trek-body">
+            <span class="trek-difficulty diff-moderate">⬆ Moderate</span>
+            <div class="trek-name">Annapurna Base Camp</div>
+            <p class="trek-desc">Trek deep into the Annapurna Sanctuary. Surrounded by giants including Annapurna I (8,091m) and Machapuchare (Fishtail).</p>
+            <div class="trek-tags">
+              <span class="trek-tag">11 days</span>
+              <span class="trek-tag">From $750</span>
+              <span class="trek-tag">Year-round</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="trek-card reveal" onclick="openBooking('Langtang Valley Trek','$650')" style="transition-delay:0.05s">
+          <div class="trek-num">03</div>
+          <div class="trek-body">
+            <span class="trek-difficulty diff-moderate">⬆ Moderate</span>
+            <div class="trek-name">Langtang Valley Trek</div>
+            <p class="trek-desc">Nepal's closest Himalayan trek from Kathmandu. Stunning Tamang heritage, yak pastures, and Langtang Lirung glacier views.</p>
+            <div class="trek-tags">
+              <span class="trek-tag">7 days</span>
+              <span class="trek-tag">From $650</span>
+              <span class="trek-tag">Mar–May, Oct–Dec</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="trek-card reveal" onclick="openBooking('Gokyo Lakes Trek','$1,100')" style="transition-delay:0.15s">
+          <div class="trek-num">04</div>
+          <div class="trek-body">
+            <span class="trek-difficulty diff-hard">⬆ Challenging</span>
+            <div class="trek-name">Gokyo Lakes & Ri</div>
+            <p class="trek-desc">Spectacular turquoise glacial lakes at 4,700m+ and a summit of Gokyo Ri offering panoramas of four 8,000m peaks.</p>
+            <div class="trek-tags">
+              <span class="trek-tag">14 days</span>
+              <span class="trek-tag">From $1,100</span>
+              <span class="trek-tag">Mar–May, Sep–Nov</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="trek-card reveal" onclick="openBooking('Mardi Himal Trek','$500')" style="transition-delay:0.1s">
+          <div class="trek-num">05</div>
+          <div class="trek-body">
+            <span class="trek-difficulty diff-easy">⬆ Easy–Moderate</span>
+            <div class="trek-name">Mardi Himal Trek</div>
+            <p class="trek-desc">A newer, less-crowded gem in the Annapurna region. Dense rhododendron forests and high camp views of Mardi Himal (5,587m).</p>
+            <div class="trek-tags">
+              <span class="trek-tag">6 days</span>
+              <span class="trek-tag">From $500</span>
+              <span class="trek-tag">Year-round</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="trek-card reveal" onclick="openBooking('Three Passes Trek','$1,500')" style="transition-delay:0.2s">
+          <div class="trek-num">06</div>
+          <div class="trek-body">
+            <span class="trek-difficulty diff-hard">⬆ Extreme</span>
+            <div class="trek-name">Three High Passes Trek</div>
+            <p class="trek-desc">The ultimate Everest region challenge. Cross Renjo La, Cho La, and Kongma La — three passes above 5,000m. For experienced trekkers only.</p>
+            <div class="trek-tags">
+              <span class="trek-tag">20 days</span>
+              <span class="trek-tag">From $1,500</span>
+              <span class="trek-tag">Mar–May, Sep–Nov</span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ITINERARY BUILDER -->
+  <section id="itinerary" class="builder">
+    <div class="section-inner">
+      <div class="section-eyebrow reveal">Trip Planner</div>
+      <h2 class="section-title reveal">Build your <em>custom</em> itinerary</h2>
+      <p class="section-sub reveal">Tell us your dream, we'll craft the perfect Nepal experience for you.</p>
+
+      <div class="builder-grid">
+        <div class="builder-form reveal">
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input type="text" class="form-input" placeholder="Nabin Thapa" id="iName">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Travel Date</label>
+              <input type="date" class="form-input" id="iDate">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Group Size</label>
+              <select class="form-select" id="iGroup">
+                <option>Solo (1)</option>
+                <option>Couple (2)</option>
+                <option>Small group (3–5)</option>
+                <option>Large group (6+)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Duration</label>
+              <select class="form-select" id="iDuration">
+                <option>3–5 days</option>
+                <option>1 week</option>
+                <option>2 weeks</option>
+                <option>3 weeks</option>
+                <option>1 month+</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Budget (USD)</label>
+              <select class="form-select" id="iBudget">
+                <option>$300–$600</option>
+                <option>$600–$1,200</option>
+                <option>$1,200–$2,500</option>
+                <option>$2,500+</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Preferred Activities</label>
+            <select class="form-select" id="iActivity">
+              <option>Trekking & Hiking</option>
+              <option>Cultural & Heritage</option>
+              <option>Wildlife Safari</option>
+              <option>Adventure Sports</option>
+              <option>Yoga & Wellness</option>
+              <option>Photography Tour</option>
+              <option>Mixed Adventure</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Special Requests</label>
+            <textarea class="form-textarea" id="iNotes" placeholder="Any dietary needs, fitness level, places you must visit, or other requirements..."></textarea>
+          </div>
+          <button class="form-submit" onclick="submitItinerary()">Request Custom Itinerary →</button>
+        </div>
+
+        <div class="builder-preview reveal" style="transition-delay:0.15s" id="previewBox">
+          <div class="preview-title">Sample Everest Base Camp — 14 Days</div>
+
+          <div class="itinerary-day">
+            <div class="day-num">D1</div>
+            <div class="day-content">
+              <div class="day-label">Arrive Kathmandu (1,400m)</div>
+              <div class="day-desc">Airport pickup, hotel check-in, Thamel orientation walk. Brief team meeting with your guide.</div>
+            </div>
+          </div>
+          <div class="itinerary-day">
+            <div class="day-num">D2</div>
+            <div class="day-content">
+              <div class="day-label">Kathmandu Sightseeing</div>
+              <div class="day-desc">Swayambhunath, Boudhanath Stupa, Pashupatinath. Gear check and trek briefing.</div>
+            </div>
+          </div>
+          <div class="itinerary-day">
+            <div class="day-num">D3</div>
+            <div class="day-content">
+              <div class="day-label">Fly to Lukla → Trek to Phakding (2,610m)</div>
+              <div class="day-desc">Scenic 35-min mountain flight. Begin trek through Dudh Koshi river valley.</div>
+            </div>
+          </div>
+          <div class="itinerary-day">
+            <div class="day-num">D4–6</div>
+            <div class="day-content">
+              <div class="day-label">Trek to Namche Bazaar → Tengboche</div>
+              <div class="day-desc">Sherpa capital, yak caravans, first Everest views at Namche viewpoint. Monastery at Tengboche.</div>
+            </div>
+          </div>
+          <div class="itinerary-day">
+            <div class="day-num">D7–10</div>
+            <div class="day-content">
+              <div class="day-label">Dingboche → Lobuche → Gorak Shep</div>
+              <div class="day-desc">High altitude acclimatization, Kala Patthar (5,645m) summit, Everest panorama.</div>
+            </div>
+          </div>
+          <div class="itinerary-day">
+            <div class="day-num">D11</div>
+            <div class="day-content">
+              <div class="day-label">🏔️ Everest Base Camp (5,364m)</div>
+              <div class="day-desc">The moment you've been waiting for. Walk through the Khumbu Icefall. Return to Gorak Shep.</div>
+            </div>
+          </div>
+          <div class="itinerary-day" style="margin-bottom:0">
+            <div class="day-num">D12–14</div>
+            <div class="day-content">
+              <div class="day-label">Descent → Lukla → Kathmandu</div>
+              <div class="day-desc">Trek back down, fly Lukla–Kathmandu, celebration dinner, departure.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUIDES -->
+  <section id="guides" class="guides">
+    <div class="section-inner">
+      <div class="section-eyebrow reveal">Local Experts</div>
+      <h2 class="section-title reveal">Meet your <em>guides</em></h2>
+      <p class="section-sub reveal">All guides are government-certified, English-speaking, and carry wilderness first aid certification.</p>
+
+      <div class="guides-grid">
+
+        <div class="guide-card reveal">
+          <div class="guide-avatar" style="background: linear-gradient(135deg,#3060c0,#1a3a7a)">PS</div>
+          <div class="guide-name">Pemba Sherpa</div>
+          <div class="guide-specialty">Everest & High Altitude</div>
+          <div class="guide-stats">
+            <span>12 yrs exp.</span>
+            <span>·</span>
+            <span>6× Everest</span>
+          </div>
+          <div class="guide-stars">★★★★★</div>
+          <p style="font-size:0.78rem;color:var(--mist);margin: 0.8rem 0;font-style:italic">"Born in Namche Bazaar. Everest is my home."</p>
+          <a href="#" class="guide-btn" onclick="openBooking('Guide: Pemba Sherpa','$80/day')">Book Guide</a>
+        </div>
+
+        <div class="guide-card reveal" style="transition-delay:0.1s">
+          <div class="guide-avatar" style="background: linear-gradient(135deg,#c07840,#7a4a1a)">RG</div>
+          <div class="guide-name">Rajesh Gurung</div>
+          <div class="guide-specialty">Annapurna & Cultural</div>
+          <div class="guide-stats">
+            <span>9 yrs exp.</span>
+            <span>·</span>
+            <span>200+ treks</span>
+          </div>
+          <div class="guide-stars">★★★★★</div>
+          <p style="font-size:0.78rem;color:var(--mist);margin: 0.8rem 0;font-style:italic">"Every mountain tells a story. Let me share it."</p>
+          <a href="#" class="guide-btn" onclick="openBooking('Guide: Rajesh Gurung','$70/day')">Book Guide</a>
+        </div>
+
+        <div class="guide-card reveal" style="transition-delay:0.2s">
+          <div class="guide-avatar" style="background: linear-gradient(135deg,#2e9b5f,#1a5c36)">ST</div>
+          <div class="guide-name">Sita Tamang</div>
+          <div class="guide-specialty">Langtang & Eco-Tours</div>
+          <div class="guide-stats">
+            <span>7 yrs exp.</span>
+            <span>·</span>
+            <span>4 languages</span>
+          </div>
+          <div class="guide-stars">★★★★★</div>
+          <p style="font-size:0.78rem;color:var(--mist);margin: 0.8rem 0;font-style:italic">"Nepal's nature is sacred. I help you feel it."</p>
+          <a href="#" class="guide-btn" onclick="openBooking('Guide: Sita Tamang','$65/day')">Book Guide</a>
+        </div>
+
+        <div class="guide-card reveal" style="transition-delay:0.3s">
+          <div class="guide-avatar" style="background: linear-gradient(135deg,#8a8a12,#4a4a0a)">KL</div>
+          <div class="guide-name">Krishna Lama</div>
+          <div class="guide-specialty">Mustang & Photography</div>
+          <div class="guide-stats">
+            <span>11 yrs exp.</span>
+            <span>·</span>
+            <span>Nat Geo featured</span>
+          </div>
+          <div class="guide-stars">★★★★★</div>
+          <p style="font-size:0.78rem;color:var(--mist);margin: 0.8rem 0;font-style:italic">"Upper Mustang hides secrets only locals know."</p>
+          <a href="#" class="guide-btn" onclick="openBooking('Guide: Krishna Lama','$85/day')">Book Guide</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="section-inner">
+      <div class="section-eyebrow reveal">Trekker Stories</div>
+      <h2 class="section-title reveal">From those who've <em>walked</em> here</h2>
+
+      <div class="testi-grid">
+
+        <div class="testi-card reveal">
+          <div class="testi-quote">"</div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">Reaching Everest Base Camp was the most profound experience of my life. Our guide Pemba made it safe, meaningful, and unforgettable. The itinerary was perfectly paced.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">JM</div>
+            <div>
+              <div class="testi-name">James Mitchell</div>
+              <div class="testi-loc">🇬🇧 London, UK — EBC Trek</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card reveal" style="transition-delay:0.1s">
+          <div class="testi-quote">"</div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">Booked the Annapurna Circuit and it exceeded every expectation. The team handled permits, accommodation, and everything — I just had to walk and enjoy the views.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">AK</div>
+            <div>
+              <div class="testi-name">Aiko Kobayashi</div>
+              <div class="testi-loc">🇯🇵 Tokyo, Japan — Annapurna</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card reveal" style="transition-delay:0.2s">
+          <div class="testi-quote">"</div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">Upper Mustang was surreal — like stepping into ancient Tibet. Krishna's knowledge of the region's history, culture, and hidden spots was absolutely incredible.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">MR</div>
+            <div>
+              <div class="testi-name">Maria Rodriguez</div>
+              <div class="testi-loc">🇪🇸 Madrid, Spain — Upper Mustang</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PRACTICAL INFO -->
+  <section id="info" class="practical">
+    <div class="section-inner">
+      <div class="section-eyebrow reveal">Traveller Info</div>
+      <h2 class="section-title reveal">Everything you need to <em>know</em></h2>
+
+      <div class="practical-grid">
+
+        <div class="prac-card reveal">
+          <span class="prac-icon">📋</span>
+          <div class="prac-title">Permits & Visa</div>
+          <ul class="prac-list">
+            <li>Tourist visa on arrival (most nationalities)</li>
+            <li>TIMS card required for all trekkers</li>
+            <li>Sagarmatha NP permit for Everest region</li>
+            <li>ACAP permit for Annapurna region</li>
+            <li>Restricted area permit for Mustang ($500)</li>
+            <li>We handle all permit processing</li>
+          </ul>
+        </div>
+
+        <div class="prac-card reveal" style="transition-delay:0.1s">
+          <span class="prac-icon">🌤️</span>
+          <div class="prac-title">Best Season to Visit</div>
+          <ul class="prac-list">
+            <li>Spring (Mar–May): Best for EBC & Annapurna</li>
+            <li>Summer/Monsoon (Jun–Aug): Lush, fewer crowds</li>
+            <li>Autumn (Sep–Nov): Peak season, clearest skies</li>
+            <li>Winter (Dec–Feb): Cold but peaceful, snow peaks</li>
+            <li>April rhododendrons are spectacular</li>
+            <li>October has the best mountain visibility</li>
+          </ul>
+        </div>
+
+        <div class="prac-card reveal" style="transition-delay:0.2s">
+          <span class="prac-icon">🎒</span>
+          <div class="prac-title">What's Included</div>
+          <ul class="prac-list">
+            <li>Government-licensed guide & porter</li>
+            <li>All domestic transport & airport transfers</li>
+            <li>Tea house accommodation on treks</li>
+            <li>Breakfast & dinner during treks</li>
+            <li>All permits and park entry fees</li>
+            <li>Emergency evacuation insurance</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <div class="newsletter">
+    <div class="newsletter-inner">
+      <div class="section-eyebrow reveal" style="justify-content:center">Stay Inspired</div>
+      <h2 class="section-title reveal" style="text-align:center">Get Nepal travel<br><em>tips & deals</em></h2>
+      <p class="section-sub reveal" style="text-align:center;margin:0 auto">Monthly newsletter with trek reports, seasonal tips, early-bird discounts, and real stories from the Himalayas.</p>
+      <div class="newsletter-input-row reveal">
+        <input type="email" class="newsletter-input" placeholder="your@email.com" id="nlEmail">
+        <button class="newsletter-btn" onclick="subscribeNewsletter()">Subscribe</button>
+      </div>
+      <p style="font-size:0.72rem;color:rgba(240,237,232,0.3);margin-top:0.8rem;text-align:center">No spam. Unsubscribe anytime.</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="footer-logo">🏔️ Nepal<span>Tourism</span></span>
+          <p class="footer-tagline">Nepal's trusted travel partner since 2018. Connecting adventurers from around the world with the magic of the Himalayas.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-link">FB</a>
+            <a href="#" class="social-link">IG</a>
+            <a href="#" class="social-link">YT</a>
+            <a href="#" class="social-link">TW</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Destinations</h4>
+          <ul class="footer-links">
+            <li><a href="#">Everest Region</a></li>
+            <li><a href="#">Annapurna Circuit</a></li>
+            <li><a href="#">Langtang Valley</a></li>
+            <li><a href="#">Pokhara</a></li>
+            <li><a href="#">Upper Mustang</a></li>
+            <li><a href="#">Chitwan Safari</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul class="footer-links">
+            <li><a href="#">Trek Packages</a></li>
+            <li><a href="#">Custom Itinerary</a></li>
+            <li><a href="#">Guide Booking</a></li>
+            <li><a href="#">Permit Services</a></li>
+            <li><a href="#">Airport Transfers</a></li>
+            <li><a href="#">Group Tours</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:info@nepaltourismportal.com">info@nepaltourismportal.com</a></li>
+            <li><a href="tel:+97714444555">+977-1-4444555</a></li>
+            <li><a href="#">Thamel, Kathmandu, Nepal</a></li>
+            <li><a href="#">WhatsApp: +977-98XXXXXXXX</a></li>
+            <li><a href="#">Mon–Sat, 8am–6pm NPT</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2024 Nepal Tourism Portal · All rights reserved</span>
+        <span>Built by <a href="https://nabinthapa.vercel.app" style="color:var(--gold);text-decoration:none">Nabin Thapa</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOOKING MODAL -->
+  <div class="modal-overlay" id="bookingModal" onclick="closeModalOnBg(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle">Book Now</div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div id="modalFormContent">
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input type="text" class="form-input" placeholder="Full name" id="bName">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" placeholder="you@email.com" id="bEmail">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone</label>
+            <input type="tel" class="form-input" placeholder="+1 234 567 8900" id="bPhone">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Travel Date</label>
+            <input type="date" class="form-input" id="bDate">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Group Size</label>
+            <select class="form-select" id="bGroup">
+              <option>1 person</option><option>2 people</option>
+              <option>3–5 people</option><option>6+ people</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message (optional)</label>
+          <textarea class="form-textarea" id="bMessage" placeholder="Any questions or special requirements..."></textarea>
+        </div>
+        <button class="form-submit" onclick="submitBooking()">Confirm Booking Request →</button>
+        <p style="font-size:0.75rem;color:var(--mist);margin-top:0.8rem;text-align:center">
+          🔒 Your info is secure. We'll respond within 24 hours.
+        </p>
+      </div>
+      <div class="success-msg" id="successMsg">
+        <div class="check">✅</div>
+        <h3 style="font-family:var(--font-serif);margin-bottom:0.5rem">Request Received!</h3>
+        <p>Thanks! Our team will get back to you within 24 hours with a detailed quote and itinerary confirmation.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // NAV scroll
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Mobile menu
+    function toggleMenu() {
+      const links = document.querySelector('.nav-links');
+      if (links.style.display === 'flex') {
+        links.style.display = 'none';
+      } else {
+        links.style.cssText = 'display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(13,17,23,0.98);padding:2rem 1.5rem;gap:1.5rem;border-bottom:1px solid rgba(201,168,76,0.18)';
+      }
+    }
+
+    // Scroll reveal
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Search
+    function handleSearch() {
+      const dest = document.querySelector('.search-bar select:nth-child(1)')?.value;
+      document.getElementById('destinations').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Modal
+    let currentBooking = '';
+    function openBooking(title, price) {
+      currentBooking = title;
+      document.getElementById('modalTitle').textContent = `Book: ${title} — ${price}`;
+      document.getElementById('modalFormContent').style.display = 'block';
+      document.getElementById('successMsg').style.display = 'none';
+      document.getElementById('bookingModal').classList.add('open');
+      return false;
+    }
+    function closeModal() {
+      document.getElementById('bookingModal').classList.remove('open');
+    }
+    function closeModalOnBg(e) {
+      if (e.target === document.getElementById('bookingModal')) closeModal();
+    }
+    function submitBooking() {
+      const name = document.getElementById('bName').value;
+      const email = document.getElementById('bEmail').value;
+      if (!name || !email) {
+        alert('Please fill in your name and email.');
+        return;
+      }
+      document.getElementById('modalFormContent').style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+      setTimeout(closeModal, 4000);
+    }
+
+    // Itinerary builder
+    function submitItinerary() {
+      const name = document.getElementById('iName').value;
+      const activity = document.getElementById('iActivity').value;
+      const duration = document.getElementById('iDuration').value;
+      if (!name) { alert('Please enter your name.'); return; }
+      
+      const preview = document.getElementById('previewBox');
+      preview.style.borderColor = 'rgba(201,168,76,0.5)';
+      preview.querySelector('.preview-title').textContent = `Custom ${activity} — ${duration}`;
+      
+      // Show success toast
+      showToast('✅ Itinerary request sent! We\'ll email you a personalized plan within 24 hours.');
+    }
+
+    // Newsletter
+    function subscribeNewsletter() {
+      const email = document.getElementById('nlEmail').value;
+      if (!email || !email.includes('@')) { alert('Please enter a valid email.'); return; }
+      document.getElementById('nlEmail').value = '';
+      showToast('🏔️ You\'re subscribed! Welcome to the Nepal adventure community.');
+    }
+
+    // Toast
+    function showToast(msg) {
+      const toast = document.createElement('div');
+      toast.style.cssText = `
+        position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);
+        background:var(--surface);border:1px solid var(--border);
+        color:var(--snow);font-family:var(--font-ui);font-size:0.85rem;
+        padding:1rem 1.8rem;border-radius:8px;z-index:5000;
+        box-shadow:0 8px 30px rgba(0,0,0,0.4);
+        animation:toastIn 0.4s cubic-bezier(0.16,1,0.3,1) forwards;
+        max-width:90vw;text-align:center;
+      `;
+      toast.textContent = msg;
+      const style = document.createElement('style');
+      style.textContent = '@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(20px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}';
+      document.head.appendChild(style);
+      document.body.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s';
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+
+    // Close modal on Escape
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  </script>
+</body>
+</html>
